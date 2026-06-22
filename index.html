@@ -4,12 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Moje slovíčka 🎈</title>
+<title>Šarlotky Angličtina 🦄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg1:#fff7e6; --bg2:#ffe0ec; --card:#ffffff; --ink:#3a2c4a;
     --accent:#ff7eb3; --accent2:#7ec8ff; --good:#5fd39a; --warn:#ffcf5c;
-    --shadow:0 8px 20px rgba(120,80,140,.18);
+    --lock:#d9d2e0; --shadow:0 8px 20px rgba(120,80,140,.18);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html,body{margin:0;height:100%;}
@@ -20,35 +23,84 @@
     padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
   .wrap{max-width:760px;margin:0 auto;padding:14px;}
+  /* hero header */
+  .hero{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:10px;
+        background:linear-gradient(120deg,#ff9ec7,#ffd27e,#a8e6cf,#7ec8ff,#c79bff);
+        background-size:300% 300%;animation:rainbowShift 12s ease infinite;}
+  @keyframes rainbowShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .hero .heroimg{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;object-position:center 30%;}
+  .hero .herofallback{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:3.4rem;}
+  .hero .herotitle{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;
+        background:linear-gradient(transparent,rgba(60,40,70,.6));
+        color:#fff;font-family:"Pacifico","Dancing Script",cursive;font-weight:400;
+        font-size:2.6rem;line-height:1.1;letter-spacing:.5px;
+        text-shadow:0 2px 10px rgba(0,0,0,.55),0 0 18px rgba(255,150,210,.6);
+        display:flex;align-items:center;justify-content:center;gap:8px;}
+  .hero .herostats{position:absolute;top:10px;right:10px;display:flex;gap:8px;}
+  .hero .herostats .pill{background:rgba(255,255,255,.85);}
+  /* compact hero on working screens */
+  .hero.compact{margin-bottom:8px;}
+  .hero.compact .heroimg, .hero.compact .herofallback{aspect-ratio:auto;height:56px;}
+  .hero.compact .heroimg{object-position:center top;}
+  .hero.compact .herofallback{font-size:1.8rem;}
+  .hero.compact .herotitle{font-size:1.5rem;padding:4px 12px;background:linear-gradient(transparent,rgba(60,40,70,.5));}
+  .hero.compact .herostats{top:6px;right:8px;}
+  .hero.compact .herostats .pill{padding:4px 10px;font-size:.85rem;}
   header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
-  h1{font-size:1.4rem;margin:0;}
+  h1{font-size:1.3rem;margin:0;}
   .stats{display:flex;gap:8px;}
   .pill{background:var(--card);border-radius:999px;padding:7px 14px;font-weight:700;box-shadow:var(--shadow);font-size:1rem;}
-  .tabs{display:flex;gap:10px;margin:12px 0;}
-  .tab{flex:1;border:none;border-radius:18px;padding:14px;font-size:1.1rem;font-weight:800;
-       background:var(--card);color:var(--ink);box-shadow:var(--shadow);cursor:pointer;}
-  .tab.active{background:var(--accent);color:#fff;}
-  .tab.lvl2.active{background:var(--accent2);}
-  .btn{border:none;border-radius:18px;padding:16px;font-size:1.15rem;font-weight:800;
+  .btn{border:none;border-radius:18px;padding:15px;font-size:1.1rem;font-weight:800;
        background:var(--accent);color:#fff;box-shadow:var(--shadow);cursor:pointer;width:100%;}
   .btn.blue{background:var(--accent2);} .btn.green{background:var(--good);} .btn.ghost{background:var(--card);color:var(--ink);}
   .btn:active{transform:scale(.97);}
   .btn:disabled{opacity:.45;filter:grayscale(.4);cursor:not-allowed;transform:none;}
   .row{display:flex;gap:10px;margin:10px 0;}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:12px;}
-  .word{background:var(--card);border-radius:18px;padding:10px 6px;text-align:center;box-shadow:var(--shadow);cursor:pointer;position:relative;}
-  .word .emo{font-size:2.1rem;line-height:1.1;}
-  .word .en{font-weight:800;font-size:.95rem;}
-  .word .cs{font-size:.8rem;opacity:.7;}
-  .word.learned::before{content:"⭐️";position:absolute;top:4px;right:6px;font-size:1rem;}
-  .hint{background:rgba(255,255,255,.7);border-radius:16px;padding:12px 14px;margin:10px 0;font-weight:600;text-align:center;}
-  /* modal */
-  .overlay{position:fixed;inset:0;background:rgba(60,40,70,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50;}
-  .overlay.show{display:flex;}
-  .modal{background:var(--card);border-radius:28px;padding:22px;max-width:420px;width:100%;text-align:center;box-shadow:var(--shadow);}
-  .modal .bigemo{font-size:5rem;}
-  .modal .ben{font-size:2rem;font-weight:900;margin:4px 0;}
-  .modal .bcs{font-size:1.4rem;opacity:.75;margin-bottom:6px;}
+  .center{text-align:center;}
+  .small{font-size:.85rem;opacity:.7;}
+  .hint{background:rgba(255,255,255,.7);border-radius:16px;padding:10px 14px;margin:8px 0;font-weight:600;text-align:center;}
+  .gameinfo{background:linear-gradient(160deg,#fff,var(--bg2));border-radius:18px;padding:14px 16px;margin:10px 0 4px;
+            font-weight:800;font-size:1.15rem;text-align:center;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;gap:8px;}
+  .gameinfo .gi-emo{font-size:1.6rem;}
+  .gameinfo button{border:none;background:var(--accent2);color:#fff;border-radius:12px;padding:6px 10px;font-weight:800;cursor:pointer;font-size:1rem;}
+
+  /* calendar */
+  .topbar{display:flex;align-items:center;gap:10px;margin:10px 0;}
+  .topbar .btn{width:auto;flex:0 0 auto;padding:12px 16px;font-size:1rem;}
+  .calwrap{margin-top:6px;}
+  .calnav{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 8px;}
+  .calnav button{border:none;background:var(--card);border-radius:14px;padding:8px 16px;font-weight:800;font-size:1.15rem;box-shadow:var(--shadow);cursor:pointer;color:var(--ink);}
+  .calnav .mlabel{font-weight:800;font-size:1.05rem;}
+  .dow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px;}
+  .dow span{text-align:center;font-size:.72rem;font-weight:800;opacity:.5;}
+  .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+  .day{aspect-ratio:1/1;border-radius:14px;background:var(--card);box-shadow:var(--shadow);
+       display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:2px;}
+  .day .dn{font-size:.62rem;opacity:.55;font-weight:700;position:absolute;top:4px;left:6px;}
+  .day .demo{font-size:1.3rem;line-height:1;}
+  .day.empty{background:transparent;box-shadow:none;}
+  .day.future{opacity:.45;}
+  .day.missed{background:var(--lock);opacity:.5;}
+  .day.done{background:linear-gradient(160deg,#d6ffe9,#aef3cf);cursor:pointer;}
+  .day.done::after{content:"⭐️";position:absolute;bottom:3px;right:5px;font-size:.72rem;}
+  .day.today{outline:3px solid var(--accent);}
+  .day.todayNew{background:linear-gradient(160deg,#fff,#ffe9f2);cursor:pointer;}
+  .day.todayNew .demo{font-size:1.1rem;}
+  .day .cnt{position:absolute;bottom:3px;left:5px;font-size:.6rem;font-weight:800;background:var(--accent);color:#fff;border-radius:999px;padding:0 5px;}
+
+  /* stage bar */
+  .stagebar{display:flex;gap:8px;margin:10px 0 14px;}
+  .stage{flex:1;border-radius:14px;padding:10px;text-align:center;font-weight:800;background:var(--card);box-shadow:var(--shadow);font-size:.92rem;opacity:.55;}
+  .stage.active{opacity:1;}
+  .stage.learn.active{background:var(--accent2);color:#fff;}
+  .stage.test.active{background:var(--accent);color:#fff;}
+  .stage.done{opacity:1;background:var(--good);color:#fff;}
+
+  /* card / modal-like panel */
+  .panel{background:var(--card);border-radius:28px;padding:22px;max-width:520px;margin:0 auto;text-align:center;box-shadow:var(--shadow);}
+  .bigemo{font-size:4.6rem;}
+  .ben{font-size:2rem;font-weight:900;margin:4px 0;}
+  .bcs{font-size:1.4rem;opacity:.75;margin-bottom:6px;}
   .speak{display:flex;gap:10px;margin:14px 0;}
   .speak button{flex:1;border:none;border-radius:16px;padding:14px;font-size:1.05rem;font-weight:800;background:var(--bg2);color:var(--ink);cursor:pointer;}
   .practice{display:flex;gap:8px;margin:10px 0;}
@@ -57,17 +109,24 @@
   .practice button{border:none;border-radius:16px;padding:0 16px;font-weight:800;background:var(--accent2);color:#fff;cursor:pointer;}
   .micbtn{width:100%;border:none;border-radius:16px;padding:14px;font-size:1.05rem;font-weight:800;background:var(--warn);color:var(--ink);cursor:pointer;margin-bottom:8px;}
   .pmsg{min-height:1.3em;font-weight:800;margin:6px 0 10px;}
+
+  /* choice game */
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+  .choice{border:none;border-radius:18px;padding:18px;font-size:1.6rem;font-weight:800;background:var(--bg2);color:var(--ink);cursor:pointer;box-shadow:var(--shadow);}
+  .choice.word{font-size:1.2rem;}
+  .choice.ok{background:var(--good);color:#fff;} .choice.bad{background:#ff9aa8;color:#fff;}
+
   /* pexeso */
   #pexeso .pgrid{display:grid;gap:10px;margin-top:12px;}
-  .card{aspect-ratio:1/1;border-radius:18px;background:var(--accent2);box-shadow:var(--shadow);
+  .pcard{aspect-ratio:1/1;border-radius:18px;background:var(--accent2);box-shadow:var(--shadow);
         display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:800;cursor:pointer;
         text-align:center;padding:4px;transition:transform .15s;color:#fff;}
-  .card .face{display:none;} .card.up{background:var(--card);color:var(--ink);}
-  .card.up .face{display:block;} .card.up .back{display:none;}
-  .card .back{font-size:2rem;}
-  .card.done{visibility:hidden;}
-  .card .face .emo{font-size:2.2rem;} .card .face small{display:block;font-size:.75rem;opacity:.7;}
-  .center{text-align:center;}
+  .pcard .face{display:none;} .pcard.up{background:var(--card);color:var(--ink);}
+  .pcard.up .face{display:block;} .pcard.up .back{display:none;}
+  .pcard .back{font-size:2rem;}
+  .pcard.done{visibility:hidden;}
+  .pcard .face .emo{font-size:2.2rem;} .pcard .face small{display:block;font-size:.75rem;opacity:.7;}
+
   .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;
          padding:12px 20px;border-radius:999px;font-weight:800;opacity:0;transition:opacity .3s;z-index:60;}
   .toast.show{opacity:1;}
@@ -75,91 +134,81 @@
   .confetti.show{display:block;}
   .conf{position:absolute;top:-30px;font-size:1.6rem;animation:fall 1.6s linear forwards;}
   @keyframes fall{to{transform:translateY(110vh) rotate(540deg);}}
-  .small{font-size:.85rem;opacity:.7;}
   footer{margin-top:22px;text-align:center;}
   .linkbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
-  .linkbtns button{border:none;background:var(--card);border-radius:14px;padding:10px 14px;font-weight:700;box-shadow:var(--shadow);cursor:pointer;color:var(--ink);}
+  .linkbtns button{border:none;background:var(--card);border-radius:14px;padding:9px 13px;font-weight:700;box-shadow:var(--shadow);cursor:pointer;color:var(--ink);font-size:.9rem;}
+  .ver{margin-top:8px;font-size:.72rem;opacity:.5;}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>🎈 Moje slovíčka</h1>
-    <div class="stats">
+  <header class="hero">
+    <img class="heroimg" src="unicorn.png" alt="unicorn"
+         onerror="this.style.display='none';document.getElementById('heroFb').style.display='flex';">
+    <div class="herofallback" id="heroFb" style="display:none">🦄🌈✨</div>
+    <div class="herostats">
       <div class="pill" id="starPill">⭐️ 0</div>
       <div class="pill" id="streakPill">🔥 0</div>
     </div>
+    <div class="herotitle">🦄 Šarlotky Angličtina 🌈</div>
   </header>
 
-  <div class="tabs">
-    <button class="tab active" id="tab1" onclick="setLevel(1)">Úroveň 1</button>
-    <button class="tab lvl2" id="tab2" onclick="setLevel(2)">Úroveň 2</button>
+  <!-- CALENDAR (home) -->
+  <div id="calendar">
+    <div class="topbar">
+      <button class="btn green" onclick="openGames()">🎮 Hry</button>
+      <div class="hint" id="calHint" style="flex:1;margin:0"></div>
+    </div>
+    <div class="calnav">
+      <button onclick="calMove(-1)">‹</button>
+      <span class="mlabel" id="calMonth"></span>
+      <button onclick="calMove(1)">›</button>
+    </div>
+    <div class="dow"><span>Po</span><span>Út</span><span>St</span><span>Čt</span><span>Pá</span><span>So</span><span>Ne</span></div>
+    <div class="calwrap" id="calWrap"></div>
   </div>
 
-  <!-- HOME -->
-  <div id="home">
-    <div id="dailyBox"></div>
-    <div class="row">
-      <button class="btn green" onclick="startPexeso()">🃏 Pexeso – procvičit</button>
+  <!-- TOUR (learn -> recap) -->
+  <div id="tour" style="display:none">
+    <div class="topbar">
+      <button class="btn ghost" onclick="exitTour()" style="width:auto">⬅︎ Kalendář</button>
+      <div class="small" id="tourDay" style="flex:1;text-align:right"></div>
     </div>
-    <div class="row">
-      <button class="btn blue" onclick="openTestMenu()">🎓 Testy</button>
+    <div class="stagebar">
+      <div class="stage learn" id="stageLearn">📖 Nové slovo</div>
+      <div class="stage test" id="stageTest">📝 Opakování</div>
     </div>
-    <div class="hint" id="progHint"></div>
-    <div class="grid" id="wordGrid"></div>
+    <div id="tourBody"></div>
   </div>
 
-  <!-- TEST MENU -->
-  <div id="testMenu" style="display:none">
-    <div class="row">
-      <button class="btn ghost" onclick="closeTestMenu()">⬅︎ Zpět</button>
+  <!-- GAMES menu -->
+  <div id="games" style="display:none">
+    <div class="topbar">
+      <button class="btn ghost" onclick="closeGames()" style="width:auto">⬅︎ Zpět</button>
     </div>
-    <div class="hint">Vyber si test (úroveň podle záložky nahoře)</div>
-    <div class="row">
-      <button class="btn green" onclick="startMix()">🎲 Velký test – vše dohromady</button>
-    </div>
-    <div class="row">
-      <button class="btn blue" onclick="startTest('cs2en')">⌨️ Česky → napiš English</button>
-    </div>
-    <div class="row">
-      <button class="btn blue" onclick="startTest('en2cs')">⌨️ English → napiš Česky</button>
-    </div>
-    <div class="row">
-      <button class="btn blue" onclick="startTest('cs2en','say')">🎤 Česky → řekni English</button>
-    </div>
-    <div class="row">
-      <button class="btn blue" onclick="startTest('en2cs','say')">🎤 English → řekni Česky</button>
-    </div>
-    <div class="row">
-      <button class="btn blue" onclick="startTest('emo2en','say')">🎤 Obrázek → řekni English</button>
-    </div>
+    <div class="hint">Vyber si hru 🎲</div>
+    <div class="row"><button class="btn blue" onclick="startPexeso()">🃏 Pexeso – najdi dvojice</button></div>
+    <div class="row"><button class="btn blue" onclick="startChoice('audio')">🎧 Poslouchej a vyber obrázek</button></div>
+    <div class="row"><button class="btn blue" onclick="startChoice('pick')">🎯 Vyber správné slovo</button></div>
   </div>
 
   <!-- PEXESO -->
   <div id="pexeso" style="display:none">
-    <div class="row">
-      <button class="btn ghost" onclick="closePexeso()">⬅︎ Zpět</button>
-    </div>
-    <div class="center small" id="pexInfo">Najdi dvojice 🐶 = dog</div>
+    <div class="topbar"><button class="btn ghost" onclick="closePexeso()" style="width:auto">⬅︎ Zpět</button></div>
+    <div class="gameinfo"><span class="gi-emo">🃏</span><span>Najdi dvojice – obrázek a slovo</span>
+      <button onclick="speakIntro('pexeso')">🔊</button></div>
     <div class="pgrid" id="pgrid"></div>
   </div>
 
-  <!-- TEST -->
-  <div id="test" style="display:none">
-    <div class="row">
-      <button class="btn ghost" onclick="closeTest()">⬅︎ Zpět</button>
-    </div>
-    <div class="center small" id="testProg"></div>
-    <div class="modal" style="max-width:520px;margin:10px auto;">
-      <div class="small" id="testDirLabel"></div>
-      <div class="bigemo" id="tEmo">🐶</div>
-      <div class="ben" id="tPrompt">dog</div>
-      <div class="practice" style="margin-top:16px" id="testTypeRow">
-        <input id="testIn" placeholder="Napiš odpověď…" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')submitTest()">
-      </div>
-      <button class="micbtn" id="testMic" style="display:none;margin-top:16px" onclick="listenTest()">🎤 Řekni odpověď</button>
-      <div class="pmsg" id="testMsg"></div>
-      <button class="btn green" id="testBtn" onclick="submitTest()">Zkontrolovat</button>
+  <!-- CHOICE GAME -->
+  <div id="choice" style="display:none">
+    <div class="topbar"><button class="btn ghost" onclick="closeChoice()" style="width:auto">⬅︎ Zpět</button>
+      <div class="small" id="choiceProg" style="flex:1;text-align:right"></div></div>
+    <div class="gameinfo" id="choiceInfo"></div>
+    <div class="panel">
+      <div id="choicePrompt"></div>
+      <div class="pmsg" id="choiceMsg"></div>
+      <div class="choices" id="choiceGrid"></div>
     </div>
   </div>
 
@@ -170,38 +219,17 @@
       <button onclick="resetAll()">♻️ Reset</button>
     </div>
     <input type="file" id="loadFile" accept="application/json" style="display:none" onchange="loadFromFile(event)">
-    <div class="small" style="margin-top:8px">Pokrok se ukládá automaticky na tomto zařízení.</div>
+    <div class="ver" id="verLabel"></div>
   </footer>
-</div>
-
-<!-- word modal -->
-<div class="overlay" id="wordModal">
-  <div class="modal">
-    <div class="bigemo" id="mEmo">🐶</div>
-    <div class="ben" id="mEn">dog</div>
-    <div class="bcs" id="mCs">pes</div>
-    <div class="speak">
-      <button onclick="speak(curWord.en,'en')">🔊 English</button>
-      <button onclick="speak(curWord.cs,'cs')">🔊 Česky</button>
-    </div>
-    <button class="micbtn" id="micBtn" onclick="startListen()">🎤 Řekni to anglicky</button>
-    <div class="practice">
-      <input id="typeIn" placeholder="Napiš anglicky…" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')checkTyped()">
-      <button onclick="checkTyped()">Zkontrolovat</button>
-    </div>
-    <div class="pmsg" id="practiceMsg"></div>
-    <button class="btn green" id="learnBtn" onclick="markLearned()">✅ Umím to!</button>
-    <button class="btn ghost" style="margin-top:8px" onclick="closeModal()">Zavřít</button>
-  </div>
 </div>
 
 <div class="toast" id="toast"></div>
 <div class="confetti" id="confetti"></div>
 
 <script>
+const VERSION="v3.4 (2026-06-20)";
 /* ---------- WORD DATA ---------- */
 const WORDS = [
-  // Level 1
   {id:1,en:"dog",cs:"pes",emo:"🐶",lvl:1},{id:2,en:"cat",cs:"kočka",emo:"🐱",lvl:1},
   {id:3,en:"mum",cs:"máma",emo:"👩",lvl:1},{id:4,en:"dad",cs:"táta",emo:"👨",lvl:1},
   {id:5,en:"water",cs:"voda",emo:"💧",lvl:1},{id:6,en:"milk",cs:"mléko",emo:"🥛",lvl:1},
@@ -217,7 +245,6 @@ const WORDS = [
   {id:25,en:"red",cs:"červená",emo:"🔴",lvl:1},{id:26,en:"blue",cs:"modrá",emo:"🔵",lvl:1},
   {id:27,en:"yes",cs:"ano",emo:"✅",lvl:1},{id:28,en:"no",cs:"ne",emo:"❌",lvl:1},
   {id:29,en:"hello",cs:"ahoj",emo:"👋",lvl:1},{id:30,en:"eat",cs:"jíst",emo:"🍴",lvl:1},
-  // Level 2
   {id:31,en:"school",cs:"škola",emo:"🏫",lvl:2},{id:32,en:"teacher",cs:"učitelka",emo:"👩‍🏫",lvl:2},
   {id:33,en:"friend",cs:"kamarád",emo:"🧒",lvl:2},{id:34,en:"chair",cs:"židle",emo:"🪑",lvl:2},
   {id:35,en:"table",cs:"stůl",emo:"🍽️",lvl:2},{id:36,en:"window",cs:"okno",emo:"🪟",lvl:2},
@@ -234,185 +261,293 @@ const WORDS = [
   {id:57,en:"yellow",cs:"žlutá",emo:"🟡",lvl:2},{id:58,en:"flower",cs:"květina",emo:"🌸",lvl:2},
   {id:59,en:"rain",cs:"déšť",emo:"🌧️",lvl:2},{id:60,en:"snow",cs:"sníh",emo:"❄️",lvl:2}
 ];
+const wordForDay = d => WORDS[d-1];      // word #d (1-based)
+const TOTAL_DAYS = WORDS.length;
 
 /* ---------- STATE ---------- */
 const KEY="slovicka_v1";
-let state={unlocked:1,lastUnlock:null,learned:{},stars:0,streak:0,lastPractice:null};
-let viewLevel=1, curWord=null;
-
+// progress = how many words completed; dates = {ISOdate: [wordId,...]}; startDate = first day she used it
+let state={learned:{},dates:{},progress:0,startDate:null,stars:0,streak:0,lastPractice:null};
 function today(){return new Date().toISOString().slice(0,10);}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s)state=Object.assign(state,s);}catch(e){}}
-function save(){localStorage.setItem(KEY,JSON.stringify(state));}
-
-/* word of the day: rotates through all 60 by calendar day */
-function wordOfDay(){
-  const epoch=Math.floor(Date.parse(today())/86400000);
-  return WORDS[epoch % WORDS.length];
+function isoOf(dt){return dt.toISOString().slice(0,10);}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s)state=Object.assign(state,s);}catch(e){}
+  if(!state.dates)state.dates={}; if(!state.learned)state.learned={};
+  // migrate old format (date -> single wordId) into arrays
+  Object.keys(state.dates).forEach(k=>{ if(!Array.isArray(state.dates[k]))state.dates[k]=[state.dates[k]]; });
+  if(typeof state.progress!=='number')state.progress=0;
+  if(!state.startDate)state.startDate=today();
 }
-
-/* streak: bump when she does something today */
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
 function touchStreak(){
-  const t=today();
-  if(state.lastPractice===t)return;
+  const t=today(); if(state.lastPractice===t)return;
   const y=new Date(Date.now()-86400000).toISOString().slice(0,10);
-  state.streak = (state.lastPractice===y)? state.streak+1 : 1;
+  state.streak=(state.lastPractice===y)?state.streak+1:1;
   state.lastPractice=t; save(); renderStats();
 }
+function learnedWords(){ return WORDS.filter(w=>state.learned[w.id]); }
+function todayWordNum(){ return state.progress+1; }          // next word to learn (1-based)
+function todayCount(){ return (state.dates[today()]||[]).length; }
+function allDone(){ return state.progress>=TOTAL_DAYS; }
 
-/* ---------- RENDER ---------- */
+/* ---------- NAV ---------- */
+const SCREENS=['calendar','tour','games','pexeso','choice'];
+function show(id){ SCREENS.forEach(s=>document.getElementById(s).style.display = s===id?'block':'none');
+  document.querySelector('.hero').classList.toggle('compact', id!=='calendar');
+}
+
+/* ---------- STATS / CALENDAR ---------- */
 function renderStats(){
   document.getElementById('starPill').textContent="⭐️ "+state.stars;
   document.getElementById('streakPill').textContent="🔥 "+state.streak;
 }
-function setLevel(l){
-  viewLevel=l;
-  document.getElementById('tab1').classList.toggle('active',l===1);
-  document.getElementById('tab2').classList.toggle('active',l===2);
-  renderGrid();
+const MONTHS=["leden","únor","březen","duben","květen","červen","červenec","srpen","září","říjen","listopad","prosinec"];
+let calView=new Date(); calView.setDate(1);
+function calMove(delta){ calView.setMonth(calView.getMonth()+delta); renderCalendar(); }
+function renderCalendar(){
+  const doneCount=state.progress;
+  document.getElementById('calHint').textContent =
+    allDone()?`Hotovo! Všech ${TOTAL_DAYS} slovíček 🎉`
+      : `Naučeno ${doneCount} z ${TOTAL_DAYS} · dnes ${todayCount()>0?("+"+todayCount()+" 🎯 · "):""}další: slovo č. ${todayWordNum()}`;
+  const y=calView.getFullYear(), m=calView.getMonth();
+  document.getElementById('calMonth').textContent=MONTHS[m]+" "+y;
+  const wrap=document.getElementById('calWrap'); wrap.innerHTML="";
+  const g=document.createElement('div'); g.className="calgrid";
+  // Monday-first offset
+  const first=new Date(y,m,1);
+  let lead=(first.getDay()+6)%7;             // 0=Mon
+  const daysInMonth=new Date(y,m+1,0).getDate();
+  const t=today();
+  for(let i=0;i<lead;i++){ const e=document.createElement('div'); e.className="day empty"; g.appendChild(e); }
+  for(let d=1;d<=daysInMonth;d++){
+    const dt=new Date(y,m,d), iso=isoOf(dt);
+    const el=document.createElement('div');
+    const isToday=(iso===t);
+    const list=state.dates[iso]||[];          // array of wordIds
+    const hasWords=list.length>0;
+    const isFuture = iso>t;
+    const beforeStart = iso<state.startDate;
+    let cls="day";
+    if(hasWords){ cls+=" done"; }
+    if(isToday){ cls+=" today"; if(!hasWords)cls+=" todayNew"; }
+    else if(!hasWords && (isFuture||beforeStart)){ cls+=" future"; }
+    else if(!hasWords){ cls+=" missed"; }      // past day, nothing done
+    el.className=cls;
+    let emo="";
+    if(hasWords){
+      const ws=list.map(id=>{const w=WORDS.find(x=>x.id==id);return w?w.emo:"";});
+      emo = ws.slice(0,3).join("");            // show up to 3 emojis
+      if(list.length>3)emo+="…";
+    } else if(isToday && !allDone()){ emo="📖"; }
+    const badge = hasWords && list.length>1 ? `<span class="cnt">${list.length}</span>` : "";
+    el.innerHTML=`<span class="dn">${d}</span><span class="demo">${emo}</span>${badge}`;
+    // today is always tappable to learn more (unless all 60 done); past done days replay
+    if(isToday && !allDone()){ el.onclick=()=>startToday(); }
+    else if(isToday && allDone()){ el.onclick=()=>toast("Všechna slovíčka hotová! 🎉 Hraj si v Hrách 🎮"); }
+    else if(hasWords){ el.onclick=()=>showPastDay(list,iso); }
+    g.appendChild(el);
+  }
+  wrap.appendChild(g);
 }
-function renderGrid(){
-  const grid=document.getElementById('wordGrid');grid.innerHTML="";
-  WORDS.filter(w=>w.lvl===viewLevel).forEach(w=>{
-    const learned = state.learned[w.id];
-    const d=document.createElement('div');
-    d.className="word"+(learned?" learned":"");
-    d.innerHTML=`<div class="emo">${w.emo}</div><div class="en">${w.en}</div>`;
-    d.onclick=()=>openWord(w);
-    grid.appendChild(d);
-  });
-  const learnedCount=Object.keys(state.learned).length;
-  document.getElementById('progHint').textContent=
-    `Naučeno ${learnedCount} z 60 ⭐️`;
-}
-function renderDaily(){
-  const box=document.getElementById('dailyBox');
-  const w=wordOfDay();
-  box.innerHTML=`<button class="btn" onclick='openWord(${JSON.stringify(w)})'>
-    📚 Slovíčko dne: ${w.emo} ${w.en}</button>`;
+function showPastDay(list,iso){
+  const names=list.map(id=>{const w=WORDS.find(x=>x.id==id);return w?w.emo+" "+w.en:"";}).join(", ");
+  toast(`${iso}: ${names}`);
 }
 
-/* ---------- WORD MODAL ---------- */
-let didType=false, didSay=false;
-function updateLearnBtn(){
-  const btn=document.getElementById('learnBtn');
-  if(state.learned[curWord.id]){
-    btn.disabled=false;
-    btn.textContent="✅ Už umím – zopakovat";
-    return;
-  }
-  const sayNeeded = !!SR; // if no mic available, don't block on pronunciation
-  const ready = didType && (didSay || !sayNeeded);
-  btn.disabled = !ready;
-  btn.textContent = ready ? "✅ Umím to!"
-    : `🔒 Nejdřív: ${didType?"✅":"⬜️"} napiš${sayNeeded?` · ${didSay?"✅":"⬜️"} řekni`:""}`;
-}
-function openWord(w){
-  curWord=w;
+/* ---------- DAY TOUR ---------- */
+let tour=null, didType=false, didSay=false;
+function startToday(){
+  if(allDone()){ toast("Všechna slovíčka hotová! 🎉"); return; }
+  const num=todayWordNum();
+  tour={num, word:wordForDay(num), stage:'learn', recap:[], ri:0, score:0};
   didType=false; didSay=false;
-  document.getElementById('mEmo').textContent=w.emo;
-  document.getElementById('mEn').textContent=w.en;
-  document.getElementById('mCs').textContent=w.cs;
-  const ti=document.getElementById('typeIn'); if(ti)ti.value="";
-  const pm=document.getElementById('practiceMsg'); if(pm)pm.textContent="";
-  updateLearnBtn();
-  document.getElementById('wordModal').classList.add('show');
+  document.getElementById('tourDay').textContent=`Slovo č. ${num} z ${TOTAL_DAYS}`;
+  show('tour'); renderStageBar(); renderLearn();
+}
+function renderStageBar(){
+  const L=document.getElementById('stageLearn'), T=document.getElementById('stageTest');
+  L.className="stage learn"+(tour.stage==='learn'?" active":(tour.stage==='test'||tour.stage==='end'?" done":""));
+  T.className="stage test"+(tour.stage==='test'?" active":(tour.stage==='end'?" done":""));
+  if(tour.stage==='test') T.textContent=`📝 Opakování ${tour.ri+1}/${tour.recap.length}`;
+  else if(tour.stage==='end') T.textContent=`📝 Opakování ${tour.score}/${tour.recap.length}`;
+  else T.textContent="📝 Opakování";
+}
+function renderLearn(){
+  const w=tour.word;
+  const sayNeeded=!!SR;
+  document.getElementById('tourBody').innerHTML=`
+    <div class="panel">
+      <div class="bigemo">${w.emo}</div>
+      <div class="ben">${w.en}</div>
+      <div class="bcs">${w.cs}</div>
+      <div class="speak">
+        <button onclick="speak('${w.en.replace(/'/g,"\\'")}','en')">🔊 English</button>
+        <button onclick="speak('${w.cs.replace(/'/g,"\\'")}','cs')">🔊 Česky</button>
+      </div>
+      ${sayNeeded?`<button class="micbtn" id="learnMic" onclick="learnListen()">🎤 Řekni to anglicky</button>`:""}
+      <div class="practice">
+        <input id="learnIn" placeholder="Napiš anglicky…" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')learnCheckType()">
+        <button onclick="learnCheckType()">Zkontrolovat</button>
+      </div>
+      <div class="pmsg" id="learnMsg"></div>
+      <button class="btn green" id="contBtn" onclick="goRecap()">Pokračovat ➜</button>
+    </div>`;
+  renderStageBar(); updateContBtn();
   setTimeout(()=>speak(w.en,'en'),250);
 }
-function closeModal(){document.getElementById('wordModal').classList.remove('show');}
-function markLearned(){
-  if(document.getElementById('learnBtn').disabled)return;
-  if(!state.learned[curWord.id]){
-    state.learned[curWord.id]=true; state.stars+=2; reward("Výborně! +2 ⭐️");
-  }else{ state.stars+=1; reward("Šikulka! +1 ⭐️"); }
-  touchStreak(); save(); renderStats(); renderGrid(); closeModal();
+function updateContBtn(){
+  const btn=document.getElementById('contBtn'); if(!btn)return;
+  const sayNeeded=!!SR;
+  const ready = didType && (didSay || !sayNeeded);
+  btn.disabled=!ready;
+  btn.textContent = ready ? "Pokračovat na opakování ➜"
+    : `🔒 Nejdřív: ${didType?"✅":"⬜️"} napiš${sayNeeded?` · ${didSay?"✅":"⬜️"} řekni`:""}`;
 }
+function learnCheckType(){
+  const w=tour.word, msg=document.getElementById('learnMsg');
+  const val=normLoose(document.getElementById('learnIn').value);
+  if(!val)return;
+  if(val===normLoose(w.en)){
+    msg.style.color="var(--good)"; msg.textContent="✅ Správně!";
+    state.stars+=1; touchStreak(); save(); renderStats(); confetti();
+    speak(w.en,'en'); didType=true; updateContBtn();
+  }else{ msg.style.color="var(--accent)"; msg.textContent="Skoro! Zkus znovu 🙂 ("+w.en+")"; speak(w.en,'en'); }
+}
+function learnListen(){
+  const w=tour.word, msg=document.getElementById('learnMsg'), mic=document.getElementById('learnMic');
+  if(!SR){msg.textContent="Mikrofon tu nefunguje";return;}
+  let r; try{r=new SR();}catch(e){msg.textContent="Mikrofon nedostupný";return;}
+  r.lang="en-US"; r.interimResults=false; r.maxAlternatives=3;
+  mic.textContent="🔔 …"; msg.style.color="var(--ink)"; msg.textContent="Připrav se…";
+  r.onresult=(e)=>{
+    let hit=false; for(let i=0;i<e.results[0].length;i++){ if(normLoose(e.results[0][i].transcript)===normLoose(w.en))hit=true; }
+    if(hit){ msg.style.color="var(--good)"; msg.textContent="✅ Skvělá výslovnost!"; state.stars+=2; touchStreak(); save(); renderStats(); confetti(); didSay=true; updateContBtn(); }
+    else{ msg.style.color="var(--accent)"; msg.textContent="Slyšel jsem: \""+e.results[0][0].transcript+"\". Zkus znovu 🙂"; speak(w.en,'en'); }
+  };
+  r.onerror=(e)=>{ msg.style.color="var(--accent)";
+    msg.textContent=e.error==='not-allowed'?"Povol mikrofon 🎤":e.error==='network'?"Mikrofon potřebuje internet 🌐":"Zkus to ještě jednou";
+    mic.textContent="🎤 Řekni to anglicky"; };
+  r.onend=()=>{ if(mic.textContent.indexOf("Poslouchám")>=0)mic.textContent="🎤 Řekni to anglicky"; };
+  beep().then(()=>{ mic.textContent="🎙️ Poslouchám…"; msg.textContent="Řekni: "+w.en; try{r.start();}catch(e){mic.textContent="🎤 Řekni to anglicky";} });
+}
+/* mark learned, build recap, switch stage */
+function goRecap(){
+  if(document.getElementById('contBtn').disabled)return;
+  if(!state.learned[tour.word.id]){ state.learned[tour.word.id]=true; state.stars+=2; save(); renderStats(); }
+  let pool=learnedWords();                 // includes the new word now
+  pool=shuffle(pool.slice()).slice(0,10);  // max 10, random
+  // assign a method to each (mix typed + spoken if mic available)
+  const variants = SR ? ['type_cs2en','type_en2cs','say_cs2en'] : ['type_cs2en','type_en2cs'];
+  tour.recap = pool.map(w=>({w, method:variants[Math.floor(Math.random()*variants.length)]}));
+  tour.ri=0; tour.score=0; tour.stage='test';
+  renderStageBar(); renderRecapQ();
+}
+function recapTarget(q){ return q.method.endsWith('en2cs') ? q.w.cs : q.w.en; }
+function recapAnsLang(q){ return q.method.endsWith('en2cs') ? 'cs' : 'en'; }
+function renderRecapQ(){
+  const q=tour.recap[tour.ri], w=q.w, isSay=q.method.startsWith('say');
+  const promptWord = q.method.endsWith('en2cs') ? w.en : w.cs;
+  const emo = q.method.endsWith('en2cs') ? "💬" : w.emo; // hide pic for en2cs
+  const label = isSay ? "Řekni ANGLICKY 🇬🇧" : (q.method.endsWith('en2cs')?"Napiš ČESKY 🇨🇿":"Napiš ANGLICKY 🇬🇧");
+  document.getElementById('tourBody').innerHTML=`
+    <div class="panel">
+      <div class="small">${label}</div>
+      <div class="bigemo">${emo}</div>
+      <div class="ben">${promptWord}</div>
+      ${isSay
+        ? `<button class="micbtn" id="recapMic" onclick="recapListen()">🎤 Řekni odpověď</button>`
+        : `<div class="practice"><input id="recapIn" placeholder="Napiš…" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')recapSubmit()"></div>`}
+      <div class="pmsg" id="recapMsg"></div>
+      ${isSay ? "" : `<button class="btn green" id="recapBtn" onclick="recapSubmit()">Zkontrolovat</button>`}
+    </div>`;
+  renderStageBar();
+  // short spoken Czech hint on what to do
+  const hint = isSay ? "Řekni anglicky." : (q.method.endsWith('en2cs') ? "Napiš česky." : "Napiš anglicky.");
+  speak(hint,'cs');
+  if(isSay){ setTimeout(recapListen,1500); }   // wait for the spoken hint, then listen
+  else { setTimeout(()=>{const i=document.getElementById('recapIn'); if(i)i.focus();},100); }
+}
+function recapGrade(correct){
+  const q=tour.recap[tour.ri], msg=document.getElementById('recapMsg');
+  if(correct){ msg.style.color="var(--good)"; msg.textContent="✅ Správně!"; tour.score++; state.stars+=1; }
+  else{ msg.style.color="var(--accent)"; msg.textContent="❌ Správně je: "+recapTarget(q); }
+  touchStreak(); save(); renderStats();
+  const last=(tour.ri===tour.recap.length-1);
+  const btnId = q.method.startsWith('say') ? 'recapMic' : 'recapBtn';
+  let btn=document.getElementById(btnId);
+  if(!btn){ // say-mode had no static button until graded; create flow via mic button text
+    btn=document.getElementById('recapMic');
+  }
+  if(btn){ btn.textContent = last?"Výsledek 🏁":"Další ▶︎"; btn.onclick=recapNext; }
+}
+function recapSubmit(){
+  const q=tour.recap[tour.ri];
+  const val=normLoose(document.getElementById('recapIn').value); if(!val)return;
+  recapGrade(val===normLoose(recapTarget(q)));
+}
+function recapListen(){
+  const q=tour.recap[tour.ri], msg=document.getElementById('recapMsg'), mic=document.getElementById('recapMic');
+  if(!SR){msg.textContent="Mikrofon nedostupný";return;}
+  let r; try{r=new SR();}catch(e){msg.textContent="Mikrofon nedostupný";return;}
+  r.lang = recapAnsLang(q)==='cs'?'cs-CZ':'en-US'; r.interimResults=false; r.maxAlternatives=3;
+  mic.textContent="🔔 …"; msg.style.color="var(--ink)"; msg.textContent="Připrav se…";
+  r.onresult=(e)=>{ let hit=false; const t=normLoose(recapTarget(q));
+    for(let i=0;i<e.results[0].length;i++){ if(normLoose(e.results[0][i].transcript)===t)hit=true; }
+    recapGrade(hit); if(!hit)msg.textContent="❌ Slyšel jsem: \""+e.results[0][0].transcript+"\" · Správně: "+recapTarget(q); };
+  r.onerror=(e)=>{ msg.style.color="var(--accent)";
+    msg.textContent=e.error==='not-allowed'?"Povol mikrofon 🎤":e.error==='network'?"Potřebuje internet 🌐":"Zkus to ještě jednou";
+    mic.textContent="🎤 Řekni odpověď"; mic.onclick=recapListen; };
+  beep().then(()=>{ mic.textContent="🎙️ Poslouchám…"; msg.textContent="Řekni odpověď…"; try{r.start();}catch(e){mic.textContent="🎤 Řekni odpověď"; mic.onclick=recapListen;} });
+}
+function recapNext(){
+  tour.ri++;
+  if(tour.ri>=tour.recap.length){ finishDay(); return; }
+  renderRecapQ();
+}
+function finishDay(){
+  tour.stage='end'; renderStageBar();
+  // record: this word done today, advance progress
+  const t=today(); if(!Array.isArray(state.dates[t]))state.dates[t]=[];
+  if(!state.dates[t].includes(tour.word.id))state.dates[t].push(tour.word.id);
+  state.progress=Math.max(state.progress, tour.num);
+  state.stars+=3; touchStreak(); save(); renderStats();
+  const total=tour.recap.length, pct=Math.round(tour.score/total*100), ok=pct>=80;
+  if(ok)confetti();
+  const more = state.progress<TOTAL_DAYS;
+  document.getElementById('tourBody').innerHTML=`
+    <div class="panel">
+      <div class="bigemo">${ok?"🎉":"💪"}</div>
+      <div class="ben">Slovo č. ${tour.num} hotové!</div>
+      <div class="bcs">Opakování: ${tour.score}/${total} · +3 ⭐️</div>
+      <div class="small" style="margin:10px 0">${more?"Můžeš se učit dál, nebo přijď zase zítra 🌙":"To bylo poslední slovíčko! 🏆"}</div>
+      ${more?`<button class="btn green" onclick="startToday()">➡️ Další slovíčko</button>`:""}
+      <button class="btn ghost" style="margin-top:8px" onclick="exitTour()">🏠 Zpět na kalendář</button>
+    </div>`;
+}
+function exitTour(){ if(window.speechSynthesis)speechSynthesis.cancel(); tour=null; show('calendar'); renderCalendar(); }
 
 /* ---------- SPEECH ---------- */
 let voices=[];
 function loadVoices(){voices=window.speechSynthesis?speechSynthesis.getVoices():[];}
 if(window.speechSynthesis){speechSynthesis.onvoiceschanged=loadVoices;loadVoices();}
-function pickVoice(lang){
-  return voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang))||null;
-}
+function pickVoice(lang){return voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang))||null;}
 function speak(text,lang){
   if(!window.speechSynthesis){toast("Zvuk není dostupný");return;}
   speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);
-  u.lang = lang==='cs'?'cs-CZ':'en-US';
-  const v=pickVoice(lang); if(v)u.voice=v;
-  u.rate = lang==='cs'?0.95:0.9; u.pitch=1.05;
+  const u=new SpeechSynthesisUtterance(text); u.lang=lang==='cs'?'cs-CZ':'en-US';
+  const v=pickVoice(lang); if(v)u.voice=v; u.rate=lang==='cs'?0.95:0.9; u.pitch=1.05;
   speechSynthesis.speak(u);
 }
-/* speak Czech first, then English */
 let speaking=false;
 function speakBoth(cs,en){
   if(!window.speechSynthesis)return;
-  speechSynthesis.cancel();
-  speaking=true;
-  const a=new SpeechSynthesisUtterance(cs);
-  a.lang="cs-CZ"; const vc=pickVoice('cs'); if(vc)a.voice=vc; a.rate=0.95; a.pitch=1.05;
-  const b=new SpeechSynthesisUtterance(en);
-  b.lang="en-US"; const ve=pickVoice('en'); if(ve)b.voice=ve; b.rate=0.9; b.pitch=1.05;
-  b.onend=()=>{speaking=false;};
-  b.onerror=()=>{speaking=false;};
-  a.onend=()=>setTimeout(()=>speechSynthesis.speak(b),450);
-  a.onerror=()=>{speaking=false;};
+  speechSynthesis.cancel(); speaking=true;
+  const a=new SpeechSynthesisUtterance(cs); a.lang="cs-CZ"; const vc=pickVoice('cs'); if(vc)a.voice=vc; a.rate=0.95; a.pitch=1.05;
+  const b=new SpeechSynthesisUtterance(en); b.lang="en-US"; const ve=pickVoice('en'); if(ve)b.voice=ve; b.rate=0.9; b.pitch=1.05;
+  b.onend=()=>{speaking=false;}; b.onerror=()=>{speaking=false;};
+  a.onend=()=>setTimeout(()=>speechSynthesis.speak(b),450); a.onerror=()=>{speaking=false;};
   speechSynthesis.speak(a);
 }
-
-/* ---------- PRACTICE: TYPING ---------- */
-function norm(s){return (s||"").toLowerCase().trim().replace(/[^a-z ]/g,'').replace(/\s+/g,' ');}
-function checkTyped(){
-  const val=norm(document.getElementById('typeIn').value);
-  const target=norm(curWord.en);
-  const msg=document.getElementById('practiceMsg');
-  if(!val){msg.textContent="";return;}
-  if(val===target){
-    msg.style.color="var(--good)"; msg.textContent="✅ Správně!";
-    state.stars+=1; touchStreak(); save(); renderStats(); confetti();
-    speak(curWord.en,'en');
-    didType=true; updateLearnBtn();
-  }else{
-    msg.style.color="var(--accent)"; msg.textContent="Skoro! Zkus znovu 🙂 ("+curWord.en+")";
-    speak(curWord.en,'en');
-  }
-}
-
-/* ---------- PRACTICE: VOICE ---------- */
 const SR = window.SpeechRecognition||window.webkitSpeechRecognition;
-let recog=null;
-function startListen(){
-  const msg=document.getElementById('practiceMsg');
-  if(!SR){msg.style.color="var(--accent)";msg.textContent="Mikrofon tu nefunguje – napiš to 🙂";return;}
-  const btn=document.getElementById('micBtn');
-  try{recog=new SR();}catch(e){msg.textContent="Mikrofon nedostupný";return;}
-  recog.lang="en-US"; recog.interimResults=false; recog.maxAlternatives=3;
-  btn.textContent="🎙️ Poslouchám…"; msg.style.color="var(--ink)"; msg.textContent="Řekni: "+curWord.en;
-  recog.onresult=(e)=>{
-    const target=norm(curWord.en);
-    let hit=false;
-    for(let i=0;i<e.results[0].length;i++){ if(norm(e.results[0][i].transcript)===target)hit=true; }
-    if(hit){
-      msg.style.color="var(--good)"; msg.textContent="✅ Skvělá výslovnost!";
-      state.stars+=2; touchStreak(); save(); renderStats(); confetti();
-      didSay=true; updateLearnBtn();
-    }else{
-      const heard=e.results[0][0].transcript;
-      msg.style.color="var(--accent)"; msg.textContent="Slyšel jsem: \""+heard+"\". Zkus znovu 🙂";
-      speak(curWord.en,'en');
-    }
-  };
-  recog.onerror=(e)=>{
-    msg.style.color="var(--accent)";
-    msg.textContent = e.error==='not-allowed' ? "Povol mikrofon v nastavení 🎤"
-      : e.error==='network' ? "Mikrofon potřebuje internet 🌐" : "Zkus to ještě jednou";
-  };
-  recog.onend=()=>{btn.textContent="🎤 Řekni to anglicky";};
-  recog.start();
-}
-
-/* ---------- TEST MODE (silent) ---------- */
-/* short beep so she knows when to start speaking */
 let audioCtx=null;
 function beep(){
   return new Promise(res=>{
@@ -426,271 +561,153 @@ function beep(){
       g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.34);
       o.connect(g).connect(audioCtx.destination);
       o.start(); o.stop(audioCtx.currentTime+0.36);
-      o.onended=()=>res();
-      setTimeout(res,400); // safety
+      o.onended=()=>res(); setTimeout(res,400);
     }catch(e){res();}
   });
 }
-/* forgiving compare: lowercase, trim, strip diacritics + punctuation */
-function normLoose(s){
-  return (s||"").toLowerCase().trim()
-    .normalize("NFD").replace(/[\u0300-\u036f]/g,'')
-    .replace(/[^a-z ]/g,'').replace(/\s+/g,' ');
-}
-let testKind='single', testDir='cs2en', testMode='type', testQueue=[], testIdx=0, testScore=0, testWrong=[], testHTML=null;
-const ALL_VARIANTS=[
-  {dir:'cs2en',mode:'type'},{dir:'en2cs',mode:'type'},
-  {dir:'cs2en',mode:'say'},{dir:'emo2en',mode:'say'}
-];
-function learnedPoolNow(){ return WORDS.filter(w=>w.lvl===viewLevel && state.learned[w.id]); }
-function ensureTestShell(){
-  if(testHTML===null)testHTML=document.getElementById('test').innerHTML;
-  else document.getElementById('test').innerHTML=testHTML;
-}
-function beginTest(){
-  testIdx=0; testScore=0; testWrong=[];
-  document.getElementById('testMenu').style.display='none';
-  document.getElementById('home').style.display='none';
-  document.getElementById('test').style.display='block';
-  showTestQ();
-}
-function startTest(dir,mode){
-  mode = mode||'type';
-  if(mode==='say' && !SR){ toast("Mluvení potřebuje internet a mikrofon 🎤"); return; }
-  const pool=learnedPoolNow();
-  if(pool.length===0){ toast("Nejdřív se nauč slovíčka ⭐️ (klikni na slovíčko a „Umím to!“)"); return; }
-  ensureTestShell();
-  testKind='single'; testDir=dir; testMode=mode;
-  testQueue=shuffle(pool.slice()).map(w=>({w,dir,mode}));
-  beginTest();
-}
-function startMix(){
-  const pool=learnedPoolNow();
-  if(pool.length===0){ toast("Nejdřív se nauč slovíčka ⭐️ (klikni na slovíčko a „Umím to!“)"); return; }
-  ensureTestShell();
-  testKind='mix';
-  const variants = SR ? ALL_VARIANTS : ALL_VARIANTS.filter(v=>v.mode!=='say');
-  testQueue=shuffle(pool.slice()).map(w=>{
-    const v=variants[Math.floor(Math.random()*variants.length)];
-    return {w,dir:v.dir,mode:v.mode};
-  });
-  beginTest();
-}
-function cur(){ return testQueue[testIdx]; }
-function testTarget(){ const q=cur(); return (q.dir==='en2cs') ? q.w.cs : q.w.en; }
-function testAnswerLang(){ return (cur().dir==='en2cs') ? 'cs' : 'en'; }
-function showTestQ(){
-  const q=cur(), w=q.w;
-  document.getElementById('testProg').textContent=`Otázka ${testIdx+1} z ${testQueue.length} · ⭐️ ${testScore}`;
-  // emoji hidden for en2cs (would give away the answer); word hidden for emo2en
-  document.getElementById('tEmo').textContent = q.dir==='en2cs' ? "💬" : w.emo;
-  document.getElementById('tPrompt').textContent =
-    q.dir==='emo2en' ? "❔" : (q.dir==='cs2en' ? w.cs : w.en);
-  const labels={cs2en:"Napiš ANGLICKY 🇬🇧",en2cs:"Napiš ČESKY 🇨🇿"};
-  const sayLabels={cs2en:"Řekni ANGLICKY 🇬🇧",en2cs:"Řekni ČESKY 🇨🇿",emo2en:"Co je to? Řekni ANGLICKY 🇬🇧"};
-  document.getElementById('testDirLabel').textContent = q.mode==='say'?(sayLabels[q.dir]||""):labels[q.dir];
-  document.getElementById('testMsg').textContent="";
-  // toggle UI for this question's mode
-  document.getElementById('testTypeRow').style.display = q.mode==='say'?'none':'flex';
-  document.getElementById('testMic').style.display = q.mode==='say'?'block':'none';
-  document.getElementById('testBtn').style.display = q.mode==='say'?'none':'block';
-  if(q.mode==='say'){
-    document.getElementById('testMic').textContent="🎤 Řekni odpověď";
-    document.getElementById('testMic').onclick=listenTest;
-    setTimeout(listenTest,600); // auto-listen on new word
-  }else{
-    const inp=document.getElementById('testIn');
-    inp.value=""; inp.placeholder = q.dir==='en2cs' ? "Napiš česky…" : "Napiš anglicky…";
-    document.getElementById('testBtn').textContent="Zkontrolovat";
-    document.getElementById('testBtn').onclick=submitTest;
-    setTimeout(()=>inp.focus(),100);
-  }
-}
-function gradeTest(correct){
-  const q=cur();
-  const msg=document.getElementById('testMsg');
-  if(correct){ msg.style.color="var(--good)"; msg.textContent="✅ Správně!"; testScore++; }
-  else{ msg.style.color="var(--accent)"; msg.textContent="❌ Správně je: "+testTarget(); testWrong.push(q.w); }
-  const last=(testIdx===testQueue.length-1);
-  const btn = q.mode==='say' ? document.getElementById('testMic') : document.getElementById('testBtn');
-  btn.textContent = last ? "Výsledek 🏁" : "Další ▶︎";
-  btn.onclick=nextTest;
-}
-function submitTest(){
-  const val = normLoose(document.getElementById('testIn').value);
-  if(!val)return;
-  gradeTest(val===normLoose(testTarget()));
-}
-function listenTest(){
-  const msg=document.getElementById('testMsg'); const mic=document.getElementById('testMic');
-  if(!SR){msg.style.color="var(--accent)";msg.textContent="Mikrofon tu nefunguje";return;}
-  let r; try{r=new SR();}catch(e){msg.textContent="Mikrofon nedostupný";return;}
-  r.lang = testAnswerLang()==='cs' ? 'cs-CZ' : 'en-US';
-  r.interimResults=false; r.maxAlternatives=3;
-  mic.textContent="🔔 …"; msg.style.color="var(--ink)"; msg.textContent="Připrav se…";
-  r.onresult=(e)=>{
-    const target=normLoose(testTarget());
-    let hit=false;
-    for(let i=0;i<e.results[0].length;i++){ if(normLoose(e.results[0][i].transcript)===target)hit=true; }
-    gradeTest(hit);
-    if(!hit){ msg.textContent="❌ Slyšel jsem: \""+e.results[0][0].transcript+"\" · Správně: "+testTarget(); }
-  };
-  r.onerror=(e)=>{
-    msg.style.color="var(--accent)";
-    msg.textContent = e.error==='not-allowed' ? "Povol mikrofon v nastavení 🎤"
-      : e.error==='network' ? "Mluvení potřebuje internet 🌐" : "Zkus to ještě jednou";
-    mic.textContent="🎤 Řekni odpověď"; mic.onclick=listenTest;
-  };
-  beep().then(()=>{
-    mic.textContent="🎙️ Poslouchám…"; msg.textContent="Řekni odpověď…";
-    try{r.start();}catch(e){ msg.style.color="var(--accent)"; msg.textContent="Zkus to ještě jednou"; mic.textContent="🎤 Řekni odpověď"; }
-  });
-}
-function nextTest(){
-  testIdx++;
-  if(testIdx>=testQueue.length){ finishTest(); return; }
-  showTestQ();
-}
-function finishTest(){
-  const total=testQueue.length, pct=Math.round(testScore/total*100);
-  state.stars+=testScore; touchStreak(); save(); renderStats();
-  const ok=pct>=80;
-  if(ok)confetti();
-  const wrongList = testWrong.length
-    ? "<div class='small' style='margin-top:10px;text-align:left'>Zopakuj si:<br>"+
-      testWrong.map(w=>`${w.emo} ${w.en} = ${w.cs}`).join("<br>")+"</div>"
-    : "<div class='small' style='margin-top:10px'>Všechno správně! 🌟</div>";
-  document.getElementById('test').innerHTML=
-    `<div class="row"><button class="btn ghost" onclick="closeTest()">⬅︎ Domů</button></div>
-     <div class="modal" style="max-width:520px;margin:10px auto;">
-       <div class="bigemo">${ok?"🎉":"💪"}</div>
-       <div class="ben">${testScore} / ${total}</div>
-       <div class="bcs">${pct}% · +${testScore} ⭐️</div>
-       ${wrongList}
-       <button class="btn blue" style="margin-top:14px" onclick="${testKind==='mix'?'startMix()':"startTest('"+testDir+"','"+testMode+"')"}">🔁 Znovu</button>
-       <button class="btn ghost" style="margin-top:8px" onclick="closeTest()">Domů</button>
-     </div>`;
-}
-function closeTest(){
-  if(window.speechSynthesis)speechSynthesis.cancel();
-  document.getElementById('test').style.display='none';
-  document.getElementById('home').style.display='block';
-  document.getElementById('testMenu').style.display='none';
-  renderGrid();
-}
-function openTestMenu(){
-  document.getElementById('home').style.display='none';
-  document.getElementById('testMenu').style.display='block';
-}
-function closeTestMenu(){
-  document.getElementById('testMenu').style.display='none';
-  document.getElementById('home').style.display='block';
-}
+function normLoose(s){return (s||"").toLowerCase().trim().normalize("NFD").replace(/[\u0300-\u036f]/g,'').replace(/[^a-z ]/g,'').replace(/\s+/g,' ');}
+
+/* ---------- GAMES MENU ---------- */
+function openGames(){ show('games'); }
+function closeGames(){ show('calendar'); renderCalendar(); }
+function gamePool(){ const p=learnedWords(); return p.length>=4?p:WORDS.slice(0,Math.max(4,p.length)); }
+/* spoken Czech instructions, played every time she enters a game */
+const GAME_INTRO={
+  pexeso:"Najdi dvojice!",
+  audio:"Poslouchej a vyber.",
+  pick:"Co je to?"
+};
+function speakIntro(key){ speak(GAME_INTRO[key]||"", 'cs'); }
 
 /* ---------- PEXESO ---------- */
 let flipped=[], lock=false, matched=0, pairsCount=0;
 function startPexeso(){
-  const pool=WORDS.filter(w=>w.lvl===viewLevel);
+  const pool=gamePool();
   pairsCount=Math.min(6,pool.length);
   const chosen=shuffle(pool.slice()).slice(0,pairsCount);
   let cards=[];
   chosen.forEach(w=>{
-    cards.push({wid:w.id,type:'emo',html:`<div class="emo">${w.emo}</div>`});
-    cards.push({wid:w.id,type:'txt',html:`<div class="emo">${w.emo}</div><div class="emo" style="font-size:1rem">${w.en}</div><small>${w.cs}</small>`});
+    cards.push({wid:w.id,html:`<div class="emo">${w.emo}</div>`});
+    cards.push({wid:w.id,html:`<div class="emo">${w.emo}</div><div class="emo" style="font-size:1rem">${w.en}</div><small>${w.cs}</small>`});
   });
   cards=shuffle(cards); matched=0; flipped=[]; lock=false; speaking=false;
   const g=document.getElementById('pgrid');
-  g.style.gridTemplateColumns=`repeat(${pairsCount<=4?3:4},1fr)`;
-  g.innerHTML="";
-  cards.forEach((c,i)=>{
-    const el=document.createElement('div');
-    el.className="card"; el.dataset.wid=c.wid; el.dataset.i=i; el.dataset.type=c.type;
+  g.style.gridTemplateColumns=`repeat(${pairsCount<=4?3:4},1fr)`; g.innerHTML="";
+  cards.forEach(c=>{
+    const el=document.createElement('div'); el.className="pcard"; el.dataset.wid=c.wid;
     el.innerHTML=`<div class="back">❓</div><div class="face">${c.html}</div>`;
-    el.onclick=()=>flip(el);
-    g.appendChild(el);
+    el.onclick=()=>flip(el); g.appendChild(el);
   });
-  document.getElementById('home').style.display='none';
-  document.getElementById('pexeso').style.display='block';
+  show('pexeso');
+  speakIntro('pexeso');
 }
 function flip(el){
   if(lock||speaking||el.classList.contains('up')||el.classList.contains('done'))return;
   el.classList.add('up'); flipped.push(el);
-  const w=WORDS.find(x=>x.id==el.dataset.wid);
-  speakBoth(w.cs,w.en);
+  const w=WORDS.find(x=>x.id==el.dataset.wid); speakBoth(w.cs,w.en);
   if(flipped.length===2){
     lock=true;
     if(flipped[0].dataset.wid===flipped[1].dataset.wid){
-      setTimeout(()=>{
-        flipped.forEach(f=>f.classList.add('done')); flipped=[];lock=false;matched++;
-        state.stars+=1; renderStats(); save();
-        if(matched===pairsCount)pexesoWin();
-      },550);
-    }else{
-      setTimeout(()=>{flipped.forEach(f=>f.classList.remove('up'));flipped=[];lock=false;},850);
-    }
+      setTimeout(()=>{ flipped.forEach(f=>f.classList.add('done')); flipped=[];lock=false;matched++;
+        state.stars+=1; renderStats(); save(); if(matched===pairsCount)pexesoWin(); },550);
+    }else{ setTimeout(()=>{flipped.forEach(f=>f.classList.remove('up'));flipped=[];lock=false;},850); }
   }
 }
-function pexesoWin(){
-  state.stars+=3; touchStreak(); save(); renderStats();
-  reward("🎉 Hotovo! +3 ⭐️");
-  setTimeout(closePexeso,1400);
+function pexesoWin(){ state.stars+=3; touchStreak(); save(); renderStats(); reward("🎉 Hotovo! +3 ⭐️"); setTimeout(closePexeso,1400); }
+function closePexeso(){ if(window.speechSynthesis)speechSynthesis.cancel(); speaking=false; show('games'); }
+
+/* ---------- CHOICE GAME (audio / pick) ---------- */
+let cg={mode:'audio', rounds:[], i:0, score:0};
+function startChoice(mode){
+  const pool=gamePool();
+  if(pool.length<4){ toast("Nauč se aspoň 4 slovíčka 🙂"); return; }
+  const n=Math.min(8,pool.length);
+  cg={mode, rounds:shuffle(pool.slice()).slice(0,n), i:0, score:0};
+  const infoKey = mode==='audio'?'audio':'pick';
+  const infoEmo = mode==='audio'?'🎧':'🎯';
+  const infoTxt = mode==='audio'?'Poslouchej a vyber obrázek':'Podívej se a vyber slovo';
+  document.getElementById('choiceInfo').innerHTML=
+    `<span class="gi-emo">${infoEmo}</span><span>${infoTxt}</span><button onclick="speakIntro('${infoKey}')">🔊</button>`;
+  show('choice');
+  speakIntro(infoKey);
+  renderChoice(true);   // first audio word waits for the spoken intro
 }
-function closePexeso(){
-  if(window.speechSynthesis)speechSynthesis.cancel();
-  speaking=false;
-  document.getElementById('pexeso').style.display='none';
-  document.getElementById('home').style.display='block';
-  renderGrid();
+function renderChoice(introDelay){
+  const target=cg.rounds[cg.i];
+  cg.wrongThisRound=false;
+  document.getElementById('choiceProg').textContent=`${cg.i+1}/${cg.rounds.length} · ⭐️ ${cg.score}`;
+  document.getElementById('choiceMsg').textContent="";
+  // build 4 options: target + 3 distractors from full WORDS
+  const others=shuffle(WORDS.filter(w=>w.id!==target.id)).slice(0,3);
+  const opts=shuffle([target,...others]);
+  const prompt=document.getElementById('choicePrompt');
+  const grid=document.getElementById('choiceGrid'); grid.innerHTML="";
+  if(cg.mode==='audio'){
+    prompt.innerHTML=`<button class="micbtn" style="background:var(--accent2);color:#fff" onclick="speak('${target.en.replace(/'/g,"\\'")}','en')">🔊 Přehrát slovo</button>`;
+    opts.forEach(w=>{ const b=document.createElement('button'); b.className="choice"; b.textContent=w.emo;
+      b.onclick=()=>choicePick(b,w,target); grid.appendChild(b); });
+    setTimeout(()=>speak(target.en,'en'), introDelay?1500:300);  // wait for short spoken hint
+  }else{ // pick: show emoji, choose english word
+    prompt.innerHTML=`<div class="bigemo">${target.emo}</div>`;
+    opts.forEach(w=>{ const b=document.createElement('button'); b.className="choice word"; b.textContent=w.en;
+      b.onclick=()=>choicePick(b,w,target); grid.appendChild(b); });
+  }
 }
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function choicePick(btn,w,target){
+  const msg=document.getElementById('choiceMsg');
+  if(w.id===target.id){
+    [...document.querySelectorAll('.choice')].forEach(c=>c.onclick=null);
+    btn.classList.add('ok'); msg.style.color="var(--good)"; msg.textContent="✅ Správně!";
+    if(!cg.wrongThisRound){ cg.score++; state.stars+=1; }   // star only if first try
+    speak(target.en,'en'); touchStreak(); save(); renderStats();
+    setTimeout(()=>{ cg.i++; if(cg.i>=cg.rounds.length)choiceWin(); else renderChoice(); }, 900);
+  }else{
+    // wrong: mark red, disable only this one, stay until correct
+    cg.wrongThisRound=true;
+    btn.classList.add('bad'); btn.onclick=null;
+    msg.style.color="var(--accent)"; msg.textContent="Zkus to znovu 🙂";
+    speak(target.en,'en');
+  }
+}
+function choiceWin(){ state.stars+=2; save(); renderStats(); confetti(); reward(`🎉 ${cg.score}/${cg.rounds.length} · +2 ⭐️`); setTimeout(()=>show('games'),1400); }
+function closeChoice(){ if(window.speechSynthesis)speechSynthesis.cancel(); show('games'); }
 
 /* ---------- REWARDS ---------- */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600);}
-function reward(msg){
-  toast(msg); confetti();
-}
+function reward(msg){toast(msg);confetti();}
 function confetti(){
   const c=document.getElementById('confetti');c.classList.add('show');c.innerHTML="";
   const emos=["⭐️","🎉","🌟","✨","🎈","💛"];
-  for(let i=0;i<26;i++){
-    const s=document.createElement('div');s.className="conf";
+  for(let i=0;i<26;i++){const s=document.createElement('div');s.className="conf";
     s.textContent=emos[Math.floor(Math.random()*emos.length)];
-    s.style.left=Math.random()*100+"%";s.style.animationDelay=(Math.random()*0.4)+"s";
-    c.appendChild(s);
-  }
+    s.style.left=Math.random()*100+"%";s.style.animationDelay=(Math.random()*0.4)+"s";c.appendChild(s);}
   setTimeout(()=>{c.classList.remove('show');c.innerHTML="";},1900);
 }
 
-/* ---------- SAVE / LOAD FILE (iCloud) ---------- */
+/* ---------- SAVE / LOAD ---------- */
 function saveToFile(){
   const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download="slovicka-pokrok-"+today()+".json";
-  a.click();
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download="slovicka-pokrok-"+today()+".json"; a.click();
   toast("Soubor stažen – ulož do iCloud složky 📁");
 }
 function loadFromFile(e){
-  const f=e.target.files[0];if(!f)return;
-  const r=new FileReader();
-  r.onload=()=>{try{state=Object.assign(state,JSON.parse(r.result));save();initRender();toast("Pokrok načten ✅");}catch(err){toast("Soubor se nepovedlo načíst");}};
+  const f=e.target.files[0];if(!f)return; const r=new FileReader();
+  r.onload=()=>{try{state=Object.assign(state,JSON.parse(r.result));if(!state.dates)state.dates={};if(!state.startDate)state.startDate=today();save();initRender();toast("Pokrok načten ✅");}catch(err){toast("Soubor se nepovedlo načíst");}};
   r.readAsText(f);
 }
 function resetAll(){
   if(confirm("Opravdu smazat všechen pokrok?")){
     localStorage.removeItem(KEY);
-    state={unlocked:1,lastUnlock:null,learned:{},stars:0,streak:0,lastPractice:null};
+    state={learned:{},dates:{},progress:0,startDate:today(),stars:0,streak:0,lastPractice:null};
     save();initRender();
   }
 }
 
 /* ---------- INIT ---------- */
-function initRender(){renderStats();renderDaily();renderGrid();}
-function boot(){
-  load();
-  initRender();
-}
-document.getElementById('wordModal').addEventListener('click',e=>{if(e.target.id==='wordModal')closeModal();});
+function initRender(){renderStats();renderCalendar();}
+function boot(){ load(); document.getElementById('verLabel').textContent=VERSION; initRender(); show('calendar'); }
 boot();
 </script>
 </body>
